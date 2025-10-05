@@ -1,87 +1,106 @@
-# edaaerol/cvHazirlama
+# 📄 Java PDF CV Creator (cvHazirla)
 
-**Java dilinde geliştirilmiş, kullanıcı dostu bir CV (Özgeçmiş) hazırlama programı.**
+Bu proje, **Apache PDFBox** kütüphanesini kullanarak otomatik olarak profesyonel bir **özgeçmiş (CV)** PDF dosyası oluşturur.  
+Kullanıcı bilgileri, iletişim bilgileri, iş deneyimleri, eğitim geçmişi ve yetenekler PDF üzerinde biçimlendirilmiş şekilde yazdırılır.
 
-Bu proje, kullanıcıların gerekli bilgileri girerek hızlı ve düzenli bir şekilde özgeçmişlerini oluşturmalarını sağlar. Projenin amacı, CV hazırlama sürecini otomatize etmek ve standart bir format sunarak zamandan tasarruf etmektir.
-
------
+---
 
 ## 🚀 Özellikler
 
-  * **Kullanıcı Girişi:** Ad, soyad, iletişim bilgileri, eğitim, iş deneyimi gibi temel CV bileşenlerini kolayca girme imkanı.
-  * **Java Tabanlı:** Tamamen Java programlama dili ile yazılmıştır, bu da güvenilir ve platformdan bağımsız bir çalışma sağlar.
-  * **Veri Kayıt Desteği:** Oluşturulan CV verilerini kaydedebilir.
-  * **CV Çıktısı:** Girilen bilgileri belirli bir formatta sunar.
+- PDF dosyasına yazı, başlık, çizgi ve resim ekleme  
+- Türkçe karakter desteği (Arial fontu ile)  
+- Yerel bir profil fotoğrafını otomatik olarak PDF'e ekleme  
+- Temel CV formatı (İletişim bilgileri, özet, deneyim, eğitim, yetenekler)  
+- `PDFBox` ile dinamik sayfa içeriği oluşturma  
 
------
+---
 
-## ⚙️ Kurulum ve Çalıştırma
+## 🧰 Kullanılan Teknolojiler
 
-Bu programı yerel makinenizde çalıştırmak için aşağıdaki adımları takip edin.
+- **Java 17+**
+- **Apache PDFBox 2.x**
+- **TrueType Font (Arial.ttf)**
+- **Local File IO (image ekleme için)**
 
-### Ön Koşullar
+---
 
-  * Java Development Kit (JDK) 8 veya üzeri kurulu olmalıdır.
+## 📦 Gereksinimler
 
-### Adımlar
+Bu projeyi çalıştırmadan önce aşağıdaki gereksinimlerin sağlandığından emin ol:
 
-1.  **Projeyi Klonlayın:**
+1. **Java JDK 17** veya üzeri yüklü olmalı  
+2. **Apache PDFBox** kütüphanesi projeye eklenmeli  
+   - Eğer Maven kullanıyorsan, `pom.xml` dosyasına şu bağımlılığı ekle:
 
-    ```bash
-    git clone https://github.com/edaaerol/cvHazirlama.git
-    ```
+```xml
+<dependency>
+    <groupId>org.apache.pdfbox</groupId>
+    <artifactId>pdfbox</artifactId>
+    <version>2.0.30</version>
+</dependency>
+```
 
-2.  **Dizin Değiştirin:**
+3. `C:/Windows/Fonts/arial.ttf` ve `arialbd.ttf` dosyaları sisteminde bulunmalı  
+4. Fotoğraf eklemek istiyorsan aşağıdaki dosyalardan biri bulunmalı:
+   - `images/cvImage.png`
+   - `src/images/cvImage.png`
+   - `cvImage.png`
 
-    ```bash
-    cd cvHazirlama
-    ```
+---
 
-3.  **Derleme:**
+## 🖥️ Kullanım
 
-    ```bash
-    # Örnek derleme komutu
-    javac src/*.java 
-    ```
+Projeyi derleyip çalıştırmak için:
 
-4.  **Çalıştırma:**
+```bash
+javac cvHazirla.java
+java cvHazirla
+```
 
-    ```bash
-    # Örnek çalıştırma komutu
-    java Main
-    # Veya programınızın ana sınıfının adını kullanın.
-    ```
+Başarılı çalıştırma sonrası terminalde şu mesajı göreceksin:
 
-      * Program çalıştıktan sonra, sizden istenen bilgileri ekrandaki yönergeleri takip ederek girin.
+```
+Ozgecmis basariyla olusturuldu: ozgecmis.pdf
+```
 
------
+Aynı dizinde `ozgecmis.pdf` dosyası oluşur.
 
-## 🛠️ Teknolojiler
+---
 
-  * **Java** - Ana Programlama Dili
+## 🖼️ Örnek Çıktı
 
------
+PDF içeriği şu bölümlerden oluşur:
 
-## 🤝 Katkıda Bulunma
+- **Başlık ve İsim**
+- **İletişim Bilgileri**
+- **Özet**
+- **İş Deneyimi**
+- **Eğitim**
+- **Yetenekler**
 
-Projeye katkıda bulunmaktan mutluluk duyarız\! Hata raporları, yeni özellik önerileri veya kod katkıları için aşağıdaki adımları izleyebilirsiniz:
+---
 
-1.  (Fork) Projeyi çatallayın.
-2.  Yeni bir özellik dalı (branch) oluşturun (`git checkout -b feature/AmazingFeature`).
-3.  Değişikliklerinizi yapın ve commit edin (`git commit -m 'Add some AmazingFeature'`).
-4.  Dalı push edin (`git push origin feature/AmazingFeature`).
-5.  Bir **Pull Request** açın.
+## 📁 Proje Yapısı
 
------
+```
+📦 cvHazirla
+ ┣ 📜 cvHazirla.java
+ ┣ 📁 images/
+ ┃   ┗ 🖼️ cvImage.png
+ ┗ 📄 ozgecmis.pdf (oluşturulan dosya)
+```
 
-## 📝 Lisans
+---
 
-Bu proje MIT Lisansı ile lisanslanmıştır. Daha fazla bilgi için `LICENSE` dosyasına bakın.
+## ✍️ Yazar
 
------
+**Eda Erol**  
+📧 [edaeroll39@gmail.com](mail:edaeroll39@gmail.com)  
+🌐 [GitHub Profili](https://github.com/edaaerol)
 
-## 📞 İletişim
+---
 
-Edaerol - [GitHub Profiliniz](https://www.google.com/search?q=https://github.com/edaaerol)
+## ⚖️ Lisans
 
-Proje Linki: [https://github.com/edaaerol/cvHazirlama](https://www.google.com/search?q=https://github.com/edaaerol/cvHazirlama)
+Bu proje **MIT Lisansı** altında sunulmaktadır.  
+İstediğin gibi kullanabilir, düzenleyebilir ve paylaşabilirsin.
